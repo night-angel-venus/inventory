@@ -19,3 +19,18 @@ update_item_exception = HTTPException(
     status_code=status.HTTP_400_BAD_REQUEST,
     detail="This item does not exist"
 )
+
+stock_in_exception = HTTPException(
+    status_code = status.HTTP_400_BAD_REQUEST,
+    detail="Unable to add this record"
+)
+
+existing_dr_exception = HTTPException(
+    status_code = status.HTTP_400_BAD_REQUEST,
+    detail="This DR Order Already Exists"
+)
+
+non_existing_dr_exception = HTTPException(
+    status_code = status.HTTP_400_BAD_REQUEST,
+    detail="This DR Order does not exist"
+)
