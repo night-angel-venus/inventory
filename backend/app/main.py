@@ -7,7 +7,8 @@ from app.utils.rate_limit import limiter
 from app.api import (
     auth_router,
     items_router,
-    dr_order_router
+    dr_order_router,
+    stock_router
 )
 
 from slowapi.errors import RateLimitExceeded
@@ -51,3 +52,5 @@ app.include_router(auth_router)
 app.include_router(items_router)
 
 app.include_router(dr_order_router)
+
+app.include_router(stock_router)

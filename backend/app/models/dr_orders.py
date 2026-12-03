@@ -9,3 +9,4 @@ class DR_Order(Base):
     id = Column(Integer, autoincrement=True, primary_key=True)
     order_no = Column(String(50), nullable=False, unique=True)
     date =  Column(Date, nullable=False)
+    type = Column(String(5), nullable=False)

@@ -36,9 +36,17 @@ def create_dr_order(
     db=db_dependency
 ):
 
+    if payload.type.upper() == "IN":
+        prefix = "SI-"
+    elif payload.type.upper() == "OUT":
+        prefix = "DR-"
+    else:
+        raise HTTPException(status_code=400, detail="Type must be 'IN' or 'OUT'")
+
     order_no = payload.order_no
-    if not order_no.startswith("DR-"):
-        order_no = f"DR-{order_no}"
+
+    if not order_no.startswith(prefix):
+        order_no = f"{prefix}{order_no}"
 
     check_existing_dr = db.query(DR_Order).filter(
         DR_Order.order_no == order_no
@@ -50,7 +58,8 @@ def create_dr_order(
 
     new_dr_order = DR_Order(
         order_no = order_no,
-        date = payload.date
+        date = payload.date,
+        type = payload.type
     )
 
     db.add(new_dr_order)
