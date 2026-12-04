@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import apiClient from './api/client'
+import { Routes, Route, Link } from 'react-router-dom';
+import Dashboard from './pages/Dashboard';
+import Items from './pages/Items';
+import Orders from './pages/Orders';
+import Stock from './pages/Stock';
 
 function App() {
   const [items, setItems] = useState([])
@@ -14,13 +16,26 @@ function App() {
   }, []);
 
   return (
-    <>
-      {items.map((item) => (
-        <div key={item.id}> 
-            <h1>{item.name} {item.stock}</h1>
-        </div>
-      ))}
-    </>
+    <div>
+     <nav>
+        <ul>
+          <li><Link to="/">Dashboard</Link></li>
+          <li><Link to="/items">Item Registry</Link></li>
+          <li><Link to="/dr-orders">DR Orders</Link></li>
+          <li><Link to="/stock">Stock In/Out</Link></li>
+        </ul>
+     </nav>
+
+
+     <main>
+        <Routes>
+          <Route path="/" element={<Dashboard/>}/>
+          <Route path="/items" element={<Items/>}/>
+          <Route path="/orders" element={<Orders/>}/>
+          <Route path="/stock" element={<Stock/>}/>
+        </Routes>
+     </main>
+    </div>
   )
 }
 
