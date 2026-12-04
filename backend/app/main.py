@@ -39,7 +39,7 @@ app.add_middleware(SecurityHeader)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"], # TODO: Change this later to fit the server
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"], # TODO: Change this later to fit the server
     allow_credentials = True,
     allow_methods=["*"],
     allow_headers=["*"],
