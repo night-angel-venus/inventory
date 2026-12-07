@@ -19,6 +19,7 @@ def get_all_dr_orders(
     specific_date: Optional[date_type] = Query(None, description="Filter by exact date (YYYY-MM-DD)"),
     month: Optional[int] = Query(None, ge=1, le=12, description="Filter by Month (1-12)"),
     year: Optional[int] = Query(None, description="Filter by Year"),
+    type: Optional[str] = Query(None, description="In or Out"),
     db=db_dependency
 ):
     query = db.query(DR_Order).order_by(DR_Order.date.desc(), DR_Order.id.desc())
@@ -33,6 +34,9 @@ def get_all_dr_orders(
         query = query.filter(extract('month', DR_Order.date) == month)
     if year:
         query = query.filter(extract('year', DR_Order.date) == year)
+
+    if type:
+        query = query.filter(DR_Order.type == type)
 
     return query.all()
 

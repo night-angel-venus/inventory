@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import Items from './pages/Items';
 import Orders from './pages/Orders';
 import Stock from './pages/Stock';
+import StockManagement from './pages/StockManagement';
 
 function App() {
   const [items, setItems] = useState([])
@@ -32,7 +33,7 @@ function App() {
           <Route path="/" element={<Dashboard/>}/>
           <Route path="/items" element={<Items/>}/>
           <Route path="/orders" element={<Orders/>}/>
-          <Route path="/stock" element={<Stock/>}/>
+          <Route path="/stock" element={<StockManagement/>}/>
         </Routes>
      </main>
     </div>
