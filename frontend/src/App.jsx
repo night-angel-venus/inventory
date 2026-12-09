@@ -22,7 +22,7 @@ function App() {
         <ul>
           <li><Link to="/">Dashboard</Link></li>
           <li><Link to="/items">Item Registry</Link></li>
-          <li><Link to="/dr-orders">DR Orders</Link></li>
+          <li><Link to="/orders">DR Orders</Link></li>
           <li><Link to="/stock">Stock In/Out</Link></li>
         </ul>
      </nav>
