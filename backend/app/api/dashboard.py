@@ -28,7 +28,7 @@ def get_dashboard(
     ).count()
 
     total_out_this_year = db.query(DR_Order).filter(
-        DR_Order.type == "IN",
+        DR_Order.type == "OUT",
         extract('year', DR_Order.date) == current_year
     ).count()
 
@@ -39,7 +39,7 @@ def get_dashboard(
     ).count()
 
     total_out_this_month = db.query(DR_Order).filter(
-        DR_Order.type == "IN",
+        DR_Order.type == "OUT",
         extract('month', DR_Order.date) == current_month,
         extract('year', DR_Order.date) == current_year
     ).count()
@@ -53,11 +53,11 @@ def get_dashboard(
 
     return {
         "total_current_stock": total_stock,
-        "total_si_year": total_in_this_year,
-        "total_dr_year": total_out_this_year,
-        "total_si_month": total_in_this_month,
-        "total_dr_month": total_out_this_month,
-        "recent_orders": most_recent_orders
+        "total_in_this_year": total_in_this_year,
+        "total_out_this_year": total_out_this_year,
+        "total_in_this_month": total_in_this_month,
+        "total_out_this_month": total_out_this_month,
+        "most_recent_orders": most_recent_orders
     }
 
    
